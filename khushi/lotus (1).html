@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For you 🪷</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#ffdbe7;color:#b02a62;font-family:'Baloo 2',cursive;text-align:center;overflow-x:hidden}
+.page{display:none;position:relative;z-index:1;min-height:100vh;padding:28px 18px;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.page.on{display:flex;animation:pop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+h1{margin:0;font-size:1.9rem}
+button{font:700 1.15rem 'Baloo 2',cursive;border:0;border-radius:40px;padding:11px 32px;background:#e8528c;color:#ffe6ef;box-shadow:0 5px 0 #b02a62;cursor:pointer}
+#no{background:#ffb8d0;color:#b02a62;transition:transform .25s}
+.row{display:flex;gap:18px}
+.bear{width:230px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:640px}
+.card{width:142px;height:196px;rotate:-4deg}
+.card:nth-child(even){rotate:4deg}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#ffeef4;padding:8px;box-shadow:0 8px 18px #b02a6240;border-radius:6px}
+.face img,.face video{width:100%;height:100%;object-fit:cover;background:#ffc6da}
+.card::after{content:'🪷';position:absolute;right:-8px;bottom:-10px;font-size:1.8rem}
+#lotus{width:min(92vw,360px);overflow:visible}
+#lotus path{transform-origin:100px 150px;transform:rotate(0) scale(.1);opacity:0;transition:transform 1.6s cubic-bezier(.3,1.3,.5,1),opacity 1s}
+#lotus.bloom path{transform:rotate(var(--a)) scale(var(--s));opacity:1}
+#env{font-size:5rem;cursor:pointer;animation:bob 1.6s infinite;line-height:1}
+#letter{width:min(100%,360px);background:#ffeef4;border:3px dashed #f28ab2;border-radius:18px;padding:20px;font:600 1.6rem/1.35 'Caveat',cursive;animation:pop .8s}
+.fx{position:fixed;top:0;left:0;pointer-events:none;z-index:0}
+.tap{position:fixed;pointer-events:none;z-index:5;animation:burst .9s forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(1.6);opacity:0}}
+.ch{display:inline-block;opacity:0;animation:write .35s ease-in forwards}
+@keyframes write{to{opacity:1}}
+</style>
+</head>
+<body>
+
+<section class="page on" id="p1">
+  <svg class="bear" viewBox="0 0 200 200">
+    <g fill="#d9798f"><circle cx="55" cy="45" r="24"/><circle cx="145" cy="45" r="24"/><ellipse cx="100" cy="155" rx="55" ry="42"/></g>
+    <circle cx="55" cy="45" r="12" fill="#ffb3c9"/><circle cx="145" cy="45" r="12" fill="#ffb3c9"/>
+    <circle cx="100" cy="85" r="62" fill="#e58ca0"/>
+    <ellipse cx="100" cy="105" rx="27" ry="20" fill="#ffcbd9"/>
+    <g fill="#6b1e3f"><circle cx="76" cy="80" r="7"/><circle cx="124" cy="80" r="7"/><ellipse cx="100" cy="98" rx="8" ry="6"/></g>
+    <path d="M88 110q12 12 24 0" fill="none" stroke="#6b1e3f" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="62" cy="103" r="10" fill="#ff6f9f" opacity=".6"/><circle cx="138" cy="103" r="10" fill="#ff6f9f" opacity=".6"/>
+    <text x="100" y="176" font-size="52" text-anchor="middle">🪷</text>
+    <circle cx="68" cy="158" r="15" fill="#d9798f"/><circle cx="132" cy="158" r="15" fill="#d9798f"/>
+  </svg>
+  <h1>Ek surprise hai, dekhogi?</h1>
+  <div class="row"><button id="yes">Haan 🩷</button><button id="no">Nahi</button></div>
+</section>
+
+<section class="page" id="p2">
+  <h1>Hamari yaadein</h1>
+  <div class="grid" id="grid"></div>
+  <button id="next">Aage 💌</button>
+</section>
+
+<section class="page" id="p3">
+  <svg id="lotus" viewBox="0 0 200 170"></svg>
+  <div id="env">💌</div>
+  <div id="letter" hidden></div>
+</section>
+
+<audio id="music" src="music.mp3" loop></audio>
+<script>
+// ====== SIRF YE HISSA BADALNA HAI ======
+const VIDEOS = ['video1.mp4','video2.mp4','video3.mp4','video4.mp4'];
+const MESSAGE = 'Tumhe lotus pasand hai, aur mujhe tum., Mujhe na hi express krna aata h na hi likhna aata but likh rha hu bass tumhare liye coz, I LOVEEEEEE YOUUUUUUU VERYYYY MUCHHHHH bss aissey hi mere sath life time rehna mere se aur bhut saraaaaa pyarr krna mai to krta hi hu or krunga, tumhe tang krne mai mujhe mja aata h tumse baat krna tumse har chiz share krna mujhe bhaut achha lgta h and mai chahtra hu tum bhi mere sath sara kuch share kro and mai hmseha tumhara support bnke tumhare sath rhunga tumhari har chiz mujhe achha lgta hai tumhari aakhen tumhare wo pyare pyare lips tumhare khule kkhule baal or tum MUWAHHHH I LOVEEEE YOUUU VERYYYY MUCH BABIEEEEE. 🪷';
+// =======================================
+const $ = id => document.getElementById(id);
+const rnd = (a,b) => a + Math.random()*(b-a);
+const pinks = ['#ff8fb8','#f06a9e','#ffa9c8','#e8528c'];
+const PETAL = 'M100 150C62 120 70 70 100 30C130 70 138 120 100 150Z';
+
+// background: hearts, chhote lotus, girti pankhudiyan
+function float(i){
+  const el = document.createElement('div');
+  el.className = 'fx';
+  const type = i%3, size = rnd(14,32), x = rnd(0,100);
+  if(type===0){ el.textContent='♥'; el.style.color=pinks[i%4]; el.style.fontSize=size+'px'; }
+  else if(type===1){ el.innerHTML=`<svg width="${size*.8}" height="${size}" viewBox="66 28 68 124"><path d="${PETAL}" fill="${pinks[i%4]}"/></svg>`; }
+  else { el.textContent='🪷'; el.style.fontSize=size+'px'; }
+  document.body.appendChild(el);
+  const up = type!==1; // pankhudi girti hai, baaki upar tairte hain
+  el.animate([
+    {transform:`translate(${x}vw,${up?110:-10}vh) rotate(0deg)`},
+    {transform:`translate(${x+rnd(-8,8)}vw,50vh) rotate(${rnd(-90,90)}deg)`},
+    {transform:`translate(${x}vw,${up?-10:110}vh) rotate(${type===1?360:20}deg)`}
+  ],{duration:rnd(8000,15000),delay:-rnd(0,15000),iterations:Infinity});
+}
+for(let i=0;i<45;i++) float(i);
+
+// tap par dil
+addEventListener('pointerdown', e => {
+  for(let i=0;i<6;i++){
+    const h = document.createElement('span');
+    h.className='tap'; h.textContent='♥';
+    h.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;color:${pinks[i%4]};--x:${rnd(-60,60)}px;--y:${rnd(-70,30)}px`;
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),900);
+  }
+});
+
+const show = id => {
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+  scrollTo(0,0);
+};
+
+const dodge = () => $('no').style.transform = `translate(${rnd(-110,40)}px,${rnd(-90,90)}px)`;
+$('no').onpointerenter = dodge;
+$('no').onclick = dodge;
+$('yes').onclick = () => { $('music').play().catch(()=>{}); show('p2'); document.querySelectorAll('video').forEach(v=>v.play().catch(()=>{})); };
+
+VIDEOS.forEach(src=>{
+  const c = document.createElement('div');
+  c.className='card';
+  c.innerHTML=`<div class="face"><video src="${src}" autoplay muted loop playsinline></video></div>`;
+  $('grid').appendChild(c);
+});
+
+// lotus: peeche se aage ki pankhudiyan
+[[-80,1],[80,1],[-55,1.1],[55,1.1],[-30,1.2],[30,1.2],[0,1.25],[-65,.75],[65,.75],[-25,.85],[25,.85],[0,.8]].forEach(([a,s],i)=>{
+  const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d',PETAL);
+  p.setAttribute('fill',i<7?pinks[i%2?0:1]:'#ffb6d0');
+  p.setAttribute('stroke','#d6457f');
+  p.style.cssText=`--a:${a}deg;--s:${s};transition-delay:${i*.18}s`;
+  $('lotus').appendChild(p);
+});
+
+$('next').onclick = () => {
+  show('p3');
+  setTimeout(()=>$('lotus').classList.add('bloom'),300);
+  for(let i=1;i<60;i+=3) float(i); // aur pankhudiyan
+};
+
+$('env').onclick = () => {
+  $('env').hidden=true; $('letter').hidden=false;
+  const seg = t => window.Intl && Intl.Segmenter ? [...new Intl.Segmenter().segment(t)].map(x=>x.segment) : [...t];
+  let n = 0;
+  MESSAGE.split(' ').forEach(word=>{
+    const w = document.createElement('span');
+    w.style.display='inline-block';
+    seg(word).forEach(ch=>{
+      const c = document.createElement('span');
+      c.className='ch'; c.textContent=ch;
+      c.style.animationDelay=(.1 + n++ * .035)+'s';
+      w.appendChild(c);
+    });
+    $('letter').append(w,' ');
+    n++;
+  });
+};
+</script>
+</body>
+</html>
